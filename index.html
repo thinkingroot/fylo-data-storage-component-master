@@ -2,30 +2,51 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
-  
+  <link rel="stylesheet" href="css/style.css">
   <title>Frontend Mentor | Fylo data storage component</title>
-
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 0.6875rem; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
 </head>
+
 <body>
+  <article class="container">
+    <main>
+      <header class="controlPane">
+        <img src="images/logo.svg" alt="Fylo" class="logo">
+      
+        <section class="storageControlButtons">
+          <div class="fileButton"><img src="images/icon-document.svg" alt=""></div>
+          <div class="folderButton"><img src="images/icon-folder.svg" alt=""></div>
+          <div class="uploadButton"><img src="images/icon-upload.svg" alt=""></div>
+        </section>
+      </header>
 
-  You’ve used 815 GB of your storage
+      <section class="storageReport">
+        <p class="storageReportHeader">You've used <span><b>815 GB</b></span> of your storage</p>
 
-  185 GB Left
-  
-  0 GB
-  1000 GB
-  
-  <footer class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
-  </footer>
+        <div class="storageUsed">
+        </div>
+
+        <div class="progressBarLabel">
+          <p>0 GB</p>
+          <p>1000 GB</p>
+        </div>
+
+        <div class="storageLeft">
+          <p>185</p>
+          <span>GB LEFT</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="attribution">
+      Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
+     Coded by <a href="#">David Badejo</a>.
+    </footer>
+
+  </article>
 </body>
 </html>

@@ -1,0 +1,156 @@
+html {
+    font-size: 62.5%;
+    --gradient-1: hsl(6, 100%, 80%);
+    --gradient-2: hsl(335, 100%, 65%);
+    --blue-200: hsl(243, 100%, 93%);
+    --grayish-blue: hsl(229, 7%, 55%);
+    --blue-850: hsl(228, 56%, 26%);
+    --blue-950: hsl(229, 57%, 11%);
+    --primary-font: "Raleway", sans-serif;
+    --u: clamp(.1rem, 0.2667vw, .2rem);
+    --h: clamp(.1rem, 0.1333vw, 1.5rem);
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: var(--primary-font);
+    color: var(--blue-200)
+}
+.container {
+    width: 100%;
+    min-height: 100dvh;
+    padding-inline: calc(24 * var(--u));
+    display: flex;
+    flex-direction: column;
+    background-image: url('../images/bg-mobile.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+main {
+    margin-block: auto;
+    display: flex;
+    flex-direction: column;
+}
+.controlPane {
+    height: auto;
+    padding: calc(39 * var(--u)) calc(40 * var(--u));
+    border-radius: calc(7 * var(--u)) calc(84 * var(--u)) calc(7 * var(--u)) calc(7 * var(--u));
+    background-color: var(--blue-850);
+}
+.logo {
+    width: calc(135 * var(--u));
+}
+.storageControlButtons {
+    display: flex;
+    gap: calc(16 * var(--u));
+    align-items: center;
+    margin-top: calc(30 * var(--u));
+}
+.fileButton {
+    width: calc(48 * var(--u));
+    aspect-ratio: 1;
+    padding: calc(12 * var(--u)) calc(14 * var(--u));
+    border-radius: calc(10 * var(--u));
+    background-color: var(--blue-950);
+}
+.fileButton img {
+    width: calc(20 * var(--u));
+    height: auto;
+}
+.folderButton, .uploadButton {
+    width: calc(48 * var(--u));
+    aspect-ratio: 1;
+    padding: calc(15 * var(--u)) calc(12 * var(--u));
+    border-radius: calc(10 * var(--u));
+    background-color: var(--blue-950);
+}
+.folderButton img, .uploadButton img {
+    width: calc(24 * var(--u));
+    height: auto;
+}
+
+/** storage report begins here**/
+.storageReport {
+    height: auto;
+    padding: calc(34 * var(--u)) calc(32 * var(--u)) calc(54 * var(--u));
+    margin: calc(15 * var(--u)) 0 calc(158 * var(--u));
+    position: relative;
+    border-radius: calc(7 * var(--u));
+    background-color: var(--blue-850);
+}
+.storageReportHeader {
+    font-size: calc(14 * var(--u));
+    padding: 0 calc(16 * var(--u));
+    color: var(--grayish-blue);
+    text-align: center;
+}
+.storageReportHeader span {
+    color: var(--blue-200);
+}
+.storageUsed {
+    width: 100%;
+    height: calc(19 * var(--u));
+    margin: calc(15 * var(--u)) 0 calc(10 * var(--u));
+    position: relative;
+    border-radius: calc(16 * var(--u));
+    background-color: var(--blue-950);
+}
+.storageUsed::before {
+    content: " ";
+    width: 73.26%;
+    height: calc(13 * var(--u));
+    position: absolute;
+    inset-block-start: calc(3 * var(--u));
+    inset-inline-start: calc(3 * var(--u));
+    border-radius: calc(16 * var(--u));
+    background: linear-gradient(to right, var(--gradient-1), var(--gradient-2));
+}
+.storageUsed::after {
+    content: " ";
+    width: calc(10 * var(--u));
+    height: calc(10 * var(--u));
+    position: absolute;
+    inset-block-start: calc(4 * var(--u));
+    inset-inline-start: 70%;
+    border-radius: 50%;
+    background-color: var(--blue-200);
+}
+.progressBarLabel {
+    font-size: calc(12 * var(--u));
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+    color: var(--blue-200);
+}
+.storageLeft {
+    width: calc(179 * var(--u));
+    padding: calc(16 * var(--u)) calc(24 * var(--u)) calc(14 * var(--u));
+    font-weight: 700;
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-start: 50%;
+    translate: -50% 50%;
+    display: flex;
+    align-items: center;
+    gap: calc(10 * var(--u));
+    border-radius: calc(9 * var(--u));
+    border: solid 1px var(--blue-950);
+    background-color: var(--blue-200);
+}
+.storageLeft p {
+    font-size: calc(35 * var(--u));
+    color: var(--blue-950);
+}
+.storageLeft span {
+    font-size: calc(12 * var(--u));
+    letter-spacing: calc(1 * var(--u));
+    color: var(--grayish-blue);
+}
+.attribution { 
+    font-size: 0.6875rem;
+    text-align: center;
+}
