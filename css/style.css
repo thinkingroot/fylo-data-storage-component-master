@@ -6,6 +6,7 @@ html {
     --grayish-blue: hsl(229, 7%, 55%);
     --blue-850: hsl(228, 56%, 26%);
     --blue-950: hsl(229, 57%, 11%);
+    --white: hsl(0, 0%, 100%);
     --primary-font: "Raleway", sans-serif;
     --u: clamp(.1rem, 0.2667vw, .2rem);
     --h: clamp(.1rem, 0.1333vw, 1.5rem);
@@ -47,7 +48,7 @@ main {
     display: flex;
     gap: calc(16 * var(--u));
     align-items: center;
-    margin-top: calc(30 * var(--u));
+    margin-block-start: calc(30 * var(--u));
 }
 .fileButton {
     width: calc(48 * var(--u));
@@ -114,7 +115,7 @@ main {
     height: calc(10 * var(--u));
     position: absolute;
     inset-block-start: calc(4 * var(--u));
-    inset-inline-start: 70%;
+    inset-inline-start: 71%;
     border-radius: 50%;
     background-color: var(--blue-200);
 }
@@ -138,8 +139,7 @@ main {
     align-items: center;
     gap: calc(10 * var(--u));
     border-radius: calc(9 * var(--u));
-    border: solid 1px var(--blue-950);
-    background-color: var(--blue-200);
+    background-color: var(--white);
 }
 .storageLeft p {
     font-size: calc(35 * var(--u));
@@ -153,4 +153,185 @@ main {
 .attribution { 
     font-size: 0.6875rem;
     text-align: center;
+}
+@media (min-width: 750px) {
+    .container {
+        padding-inline: calc(24 * var(--h));
+    }
+    main {
+        flex-direction: row;
+        gap: 0 calc(48 * var(--h));
+    }
+    /** control pane begins here**/
+    .controlPane {
+        width: calc(327 * var(--h));
+        padding: calc(39 * var(--h)) calc(40 * var(--h));
+        border-radius: calc(7 * var(--h)) calc(84 * var(--h)) calc(7 * var(--h)) calc(7 * var(--h));
+    }
+    .logo {
+        width: calc(135 * var(--h));
+    }
+    .storageControlButtons {
+        gap: calc(16 * var(--h));
+        margin-block-start: calc(30 * var(--h));
+    }
+    .fileButton {
+        width: calc(48 * var(--h));
+        padding: calc(12 * var(--h)) calc(14 * var(--h));
+        border-radius: calc(10 * var(--h));
+    }
+    .fileButton img {
+        width: calc(20 * var(--h));
+    }
+    .folderButton, .uploadButton {
+        width: calc(48 * var(--h));
+        padding: calc(15 * var(--h)) calc(12 * var(--h));
+        border-radius: calc(10 * var(--h));
+    }
+    .folderButton img, .uploadButton img {
+        width: calc(24 * var(--h));
+    }
+    /** storage report begins here**/
+    .storageReport {
+        width: calc(327 * var(--h));
+        padding: calc(34 * var(--h)) calc(32 * var(--h)) calc(54 * var(--h));
+        margin: 0;
+        border-radius: calc(7 * var(--h));
+    }
+    .storageReportHeader {
+        font-size: calc(14 * var(--h));
+        padding: 0 calc(16 * var(--h));
+    }
+    .storageUsed {
+        height: calc(19 * var(--h));
+        margin: calc(15 * var(--h)) 0 calc(10 * var(--h));
+        border-radius: calc(16 * var(--h));
+    }
+    .storageUsed::before {
+        height: calc(13 * var(--h));
+        inset-block-start: calc(3 * var(--h));
+        inset-inline-start: calc(3 * var(--h));
+        border-radius: calc(16 * var(--h));
+    }
+    .storageUsed::after {
+        width: calc(10 * var(--h));
+        height: calc(10 * var(--h));
+        inset-block-start: calc(4 * var(--h));
+    }
+    .progressBarLabel {
+        font-size: calc(12 * var(--h));
+    }
+    .storageLeft {
+        width: calc(179 * var(--h));
+        padding: calc(16 * var(--h)) calc(24 * var(--h)) calc(14 * var(--h));
+        gap: calc(10 * var(--u));
+    }
+    .storageLeft p {
+        font-size: calc(35 * var(--h));
+    }
+    .storageLeft span {
+        font-size: calc(12 * var(--h));
+        letter-spacing: calc(1 * var(--h));
+    }
+}
+@media (min-width: 1125px) { 
+    body {
+        display: grid;
+        justify-content: center;
+    }
+    .container {
+        padding-inline: clamp(9.25rem, -47rem + 50vw, 25rem);
+        margin-inline: auto;
+        background-image: url(../images/bg-desktop.png);
+        background-position: center bottom;
+        background-size: 100% auto;
+        background-color: var(--blue-950);
+    }
+    main {
+        gap: 3rem;
+        align-items: flex-end;
+    }
+    .controlPane {
+        width: 35rem;
+        padding: 3.9rem 4rem;
+        border-radius: .7rem 8.4rem .7rem .7rem;
+    }
+    .logo {
+        width: 13.5rem;
+    }
+    .storageControlButtons {
+        gap: 1.6rem;
+        margin-block-start: 3rem;
+    }
+    .fileButton {
+        width: 4.8rem;
+        padding: 1.2rem 1.4rem;
+        border-radius: 1rem;
+    }
+    .fileButton img {
+        width: 2rem;
+    }
+    .folderButton, .uploadButton {
+        width: 4.8rem;
+        padding: 1.5rem 1.2rem;
+        border-radius: 1rem;
+    }
+    .folderButton img, .uploadButton img {
+        width: 2.4rem;
+    }
+    /** storage report begins here**/
+    .storageReport {
+        width: 56rem;
+        padding: 3.4rem 3.2rem 5.4rem;
+        border-radius: calc(7 * var(--h));
+    }
+    .storageReportHeader {
+        font-size: 1.4rem;
+        padding: 0 1.6rem;
+        text-align: left;
+    }
+    .storageUsed {
+        height: 1.9rem;
+        margin: 1.5rem 0 1rem;
+        border-radius: 1.6rem;
+    }
+    .storageUsed::before {
+        height: 1.3rem;
+        inset-block-start: .3rem;
+        inset-inline-start: .3rem;
+        border-radius: 1.6rem;
+    }
+    .storageUsed::after {
+        width: 1rem;
+        height: 1rem;
+        inset-block-start: .4rem;
+    }
+    .progressBarLabel {
+        font-size: 1.2rem;
+    }
+    .storageLeft {
+        width: 17.9rem;
+        padding: 1.6rem 2.4rem 1.4rem;
+        gap: 1rem;
+        border-radius: calc(5 * var(--u)) calc(5 * var(--u)) 0 calc(5 * var(--u));
+        inset: -4.8rem auto auto 35rem;
+        translate: none;
+    }
+    .storageLeft::after {
+        content: "";
+        width: 2.2rem;
+        height: 2.2rem;
+        position: absolute;
+        inset-block-start: 100%;
+        inset-inline-end: 0;
+        clip-path: polygon(0 0, 100% 0, 100% 100%);
+         background-color: var(--white);
+    }
+    .storageLeft p {
+        font-size: 3.5rem;
+    }
+    .storageLeft span {
+        font-size: 1.2rem;
+        letter-spacing: .1rem;
+    }
 }
